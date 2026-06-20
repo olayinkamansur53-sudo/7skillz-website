@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function() {
+      var savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | 7Skillz Definitions</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo"><img src="images/logo.png" alt="7Skillz Definitions"></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="case-studies.html">Case Studies</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="navbar-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="4.5"></line>
+            <line x1="12" y1="19.5" x2="12" y2="22"></line>
+            <line x1="4.2" y1="4.2" x2="6" y2="6"></line>
+            <line x1="18" y1="18" x2="19.8" y2="19.8"></line>
+            <line x1="2" y1="12" x2="4.5" y2="12"></line>
+            <line x1="19.5" y1="12" x2="22" y2="12"></line>
+            <line x1="4.2" y1="19.8" x2="6" y2="18"></line>
+            <line x1="18" y1="6" x2="19.8" y2="4.2"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"></path>
+          </svg>
+        </button>
+        <a href="contact.html" class="nav-cta">Start a Project</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <p class="section-tag">About Us</p>
+      <h1 class="page-hero-title">We Are 7Skillz Definitions.</h1>
+      <p class="hero-subtitle">A Full-Service Creative Production and Advertisement Company built on craft, strategy, and stories that move people.</p>
+    </div>
+  </section>
+
+  <section class="story-section">
+    <div class="story-container">
+      <p class="section-tag reveal">Our Story</p>
+      <h2 class="section-heading reveal">Where Creativity Meets Intention.</h2>
+      <p class="section-text reveal">7Skillz Definitions began with a simple belief: every brand, business, event, and individual has a story worth telling well. What started as a small creative outfit has grown into a Full-Service Creative Production and Advertisement Company — combining film, photography, design, and strategy under one roof, so our clients never have to compromise between style and substance.</p>
+      <p class="section-text reveal">Today, we work with businesses, event organizers, startups, film houses, artistes, and individuals who want their visuals to do more than look good — they want them to perform, connect, and convert.</p>
+    </div>
+  </section>
+
+  <section class="values-section">
+    <div class="values-container">
+      <p class="section-tag reveal">How We Work</p>
+      <h2 class="section-heading reveal">Strategy First. Style Always.</h2>
+
+      <div class="values-grid reveal-grid">
+        <div class="value-card reveal">
+          <h3>Intentional Creativity</h3>
+          <p>Every visual choice is rooted in strategy — never style for style's sake.</p>
+        </div>
+        <div class="value-card reveal">
+          <h3>Collaborative Process</h3>
+          <p>We work closely with you at every stage, from concept to final cut.</p>
+        </div>
+        <div class="value-card reveal">
+          <h3>Premium Craft</h3>
+          <p>From pre-production to delivery, we hold every project to a cinematic standard.</p>
+        </div>
+        <div class="value-card reveal">
+          <h3>Built To Perform</h3>
+          <p>Beautiful work that's designed to move your audience and grow your brand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-container reveal">
+      <h2 class="cta-heading">Got A Story Worth Telling?</h2>
+      <p class="cta-text">Let's create something unforgettable together.</p>
+      <a href="contact.html" class="btn btn-primary">Start a Project</a>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><img src="images/logo.png" alt="7Skillz Definitions"></a>
+        <p class="footer-tagline">A full-service creative production and advertisement company crafting stories that move people and brands forward.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Get In Touch</h4>
+        <p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 6l10 7 10-7"></path></svg>
+          <a href="mailto:7skillzdefinitions@gmail.com">7skillzdefinitions@gmail.com</a>
+        </p>
+        <p>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4l2 5-2.5 2a13 13 0 0 0 6.5 6.5l2-2.5 5 2v4a2 2 0 0 1-2 2A18 18 0 0 1 2 6a2 2 0 0 1 2-2z"></path></svg>
+          <a href="tel:+2348085534262">+234 808 553 4262</a>
+        </p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/7skillz_definitions/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 9l6 3-6 3z" fill="currentColor" stroke="none"></path></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><line x1="7.5" y1="10" x2="7.5" y2="16.5"></line><circle cx="7.5" cy="6.8" r="0.6" fill="currentColor" stroke="none"></circle><path d="M11.5 16.5v-4a2 2 0 0 1 4 0v4"></path><line x1="11.5" y1="10" x2="11.5" y2="16.5"></line></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-copyright">© 2026 7Skillz Definitions. All Rights Reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
