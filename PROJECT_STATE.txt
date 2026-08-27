@@ -3,13 +3,12 @@
 ================================================================
 Last Updated: Saturday, June 20, 2026
 Status: STAGE 1 COMPLETE. STAGE 2 COMPLETE. STAGE 3 COMPLETE
-(vibrancy, gradients, light/dark mode, AND the full section-by-
-section contrast/depth pass — every section on every page now has
-a bespoke glow/depth treatment). STAGE 4 (logo integration + nav
-bar refinement) COMPLETE. Several outstanding items from Stage 2/3
-are now RESOLVED (see Section 2). Site is in good working order as
-of this update, but see Section 3 for important continuity notes
-about recurring file-revert issues encountered today.
+(vibrancy, gradients, light/dark mode, full section-by-section
+contrast/depth pass). STAGE 4 COMPLETE (logo integration + nav bar
+refinement). STAGE 5 COMPLETE — site is now LIVE on the internet,
+hosted on Netlify with automatic deploys from GitHub. All prior
+outstanding file-verification and style.css-integrity items are
+now RESOLVED (see Section 2). Site is in good working order.
 Built with an Anthropic Claude model, guiding a complete coding
 beginner step-by-step through copy/paste instructions in VS Code.
 
@@ -20,7 +19,7 @@ Client: 7Skillz Definitions — a creative production company.
 
 Pages: Home, About, Services, Portfolio/Works, Case Studies,
 Contact. Blog/Insights page — DECLINED. Client confirmed they do
-not want a blog page. This is now settled, not pending.
+not want a blog page. This is settled, not pending.
 
 Who they work with: Businesses & brands, Events & event
 organizers, Startups & growing brands, Film houses & production
@@ -30,196 +29,126 @@ brands.
 User context: Complete coding beginner, learning everything via
 copy-paste in VS Code. Has now successfully completed: initial
 6-page build, full brand revision (Stage 2), full vibrancy/theming
-revision including depth pass (Stage 3), and logo integration +
-nav bar refinement (Stage 4).
+revision including depth pass (Stage 3), logo integration + nav
+bar refinement (Stage 4), and full live deployment via GitHub +
+Netlify (Stage 5).
 
 ================================================================
 2. RESOLVED ITEMS (PREVIOUSLY OUTSTANDING, NOW SETTLED)
 ================================================================
-- EMAIL SPELLING: CONFIRMED by client as
-  "7skillzdefinitions@gmail.com" — this is what's live everywhere
-  (visible text + mailto: links, all 6 pages, header and footer).
-  No further action needed. This had been an open discrepancy since
-  Stage 2; it is now closed.
-- FORMSPREE: CONFIRMED by client as already active and working in
-  contact.html. No further action needed.
+- EMAIL SPELLING: CONFIRMED as "7skillzdefinitions@gmail.com" —
+  live everywhere (visible text + mailto: links, all 6 pages,
+  header and footer). No further action needed.
+- FORMSPREE: CONFIRMED already active and working in contact.html.
+  No further action needed.
 - BLOG/INSIGHTS PAGE: CONFIRMED declined by client. Not being
-  built. Remove from any future "outstanding items" tracking.
-- LOGO: Client supplied a transparent-background PNG (after an
-  initial JPG attempt was correctly identified as suboptimal due
-  to lack of transparency). Logo is integrated site-wide. See
+  built.
+- LOGO: Transparent-background PNG integrated site-wide. See
   Section 4 for full technical details.
+- FILE-REVERT VERIFICATION: Client directly re-checked
+  services.html, portfolio.html, and contact.html (previously
+  flagged as only verbally confirmed, not directly re-verified) —
+  client confirms all three are fine. No further action needed.
+- STYLE.CSS FULL READ-THROUGH: Client confirms no flagged issues
+  found on a full review. The previously-discovered missing
+  light-mode header rule and stray closing brace (see Section 5)
+  remain the only known historical issues, both already fixed.
+  No further action needed.
+- INSTAGRAM LINK: Real Instagram profile
+  (https://www.instagram.com/7skillz_definitions/) is now live in
+  all 7 social-icon instances site-wide (footer on all 6 pages,
+  plus the separate "Follow Us" section in contact.html), each
+  using target="_blank" rel="noopener noreferrer". No further
+  action needed.
 
 ================================================================
 3. ⚠️ IMPORTANT CONTINUITY NOTE — RECURRING FILE-REVERT ISSUE
+(HISTORICAL — FROM STAGE 4 SESSION)
 ================================================================
-During this session, TWO separate HTML files were discovered to
-have reverted to OLDER versions of their header/footer markup,
-despite the user believing edits had been applied:
-  - case-studies.html had reverted to a pre-Stage-3 header (no
-    theme-toggle button, no navbar-right wrapper, old standalone
-    menu-toggle position, text-based logo instead of <img>).
-  - about.html had the SAME issue — old header AND old text-based
-    footer logo, both missing the Stage 3 toggle and Stage 4 <img>
-    logo swap.
-Both were caught only because the user manually pasted the file
-content for unrelated troubleshooting, not because of a systematic
-check. The user later confirmed they checked the remaining 4 pages
-(index.html, services.html, portfolio.html, contact.html) and
-found no issues — but this was a verbal confirmation, NOT verified
-by Claude directly inspecting those files' current content in this
-session.
+During the Stage 4 session, TWO separate HTML files were
+discovered to have reverted to OLDER versions of their
+header/footer markup, despite the user believing edits had been
+applied: case-studies.html and about.html both had pre-Stage-3
+header markup (no theme-toggle, no navbar-right wrapper, text-based
+logo). Both were fixed. A THIRD, different markup bug was also
+found: index.html's actual hero section had its class changed from
+"hero" to "about-preview" at some point, meaning ALL .hero CSS
+rules had nothing to apply to on the page — this caused an entire
+multi-round spacing debugging session to fail silently until the
+full HTML was pasted and the real cause was found. This was fixed
+(see Section 6 for full detail).
 
 *** RECOMMENDATION FOR WHOEVER CONTINUES THIS PROJECT ***
 Do not assume any given file matches the latest documented markup
 just because earlier confirmation was given. If anything looks
-visually "older" than expected (missing toggle, missing logo image,
-missing a recent style change), ask the user to paste that specific
-file's current content before troubleshooting CSS — the cause has
-twice now been a reverted/stale HTML file, not a styling bug. This
-likely stems from the user occasionally re-pasting old saved
-versions of files, or editor autosave/undo behavior — the exact
-mechanism is unconfirmed, but the pattern is now established.
-
-A THIRD, DIFFERENT kind of markup bug was also found and fixed
-today (see Section 6, Step under "Hero Section Bug") — on
-index.html, the actual hero section's class had been changed from
-"hero" to "about-preview" at some point, causing two consecutive
-<section class="about-preview"> blocks and NO <section class="hero">
-on the page at all. This meant ALL .hero CSS rules (including
-several rounds of clearance/spacing fixes attempted today) were
-being correctly written but had nothing to apply to, since the
-element they targeted didn't exist on the page. This was fixed by
-restoring class="hero" to the correct section. This is a good
-example of why pasting the actual HTML, not just describing the
-visual symptom, was necessary to find the real cause — several
-CSS-only fix attempts failed silently because the underlying
-problem was in the HTML, not the CSS.
+visually "older" than expected, or a CSS fix produces zero visible
+change after a hard refresh, ask the user to paste that specific
+file's FULL current content before continuing to guess — both
+known causes here were HTML markup issues, not CSS bugs. As of
+this update (post Stage 5), the user has since done a full
+re-verification pass of all 6 HTML files plus style.css and found
+no further issues — but given this history, continued vigilance is
+still warranted for any future visual bugs.
 
 ================================================================
 4. LOGO INTEGRATION (STAGE 4 — COMPLETE)
 ================================================================
-- File: images/logo.png (transparent background PNG, supplied by
-  client after initial JPG was correctly flagged as suboptimal —
-  JPGs have no transparency and would show a visible box behind
-  the logo in at least one theme).
+- File: images/logo.png (transparent background PNG).
 - NOTE: client initially saved the file as "logo.png.png" (double
-  extension) by mistake — this caused the image to not load at all
-  (broken image icon) until renamed to exactly "logo.png". Worth
-  remembering if a logo/image ever fails to load again: check the
-  exact filename in the file explorer, not just the code.
-- Markup: both the header logo and footer logo (.logo and
-  .footer-brand .logo, in ALL 6 HTML files) now use:
+  extension) by mistake — caused broken image icon until renamed
+  to exactly "logo.png". Worth remembering if a logo/image ever
+  fails to load again: check the exact filename, not just the code.
+- Markup: both header logo and footer logo (.logo and
+  .footer-brand .logo, in ALL 6 HTML files) use:
     <a href="index.html" class="logo"><img src="images/logo.png" alt="7Skillz Definitions"></a>
-  replacing the old typed-text version
-  (7SKILLZ <span>DEFINITIONS</span>).
 - CSS sizing (in style.css):
     .logo img { height: 38px; width: auto; display: block; }
     .site-header .logo img { height: 52px; }  ← nav-specific, bigger
-    .footer-brand .logo img { height: 32px; }  ← footer-specific,
-                                                   smaller
-  (The .site-header .logo img rule was added/increased in Stage 4
-  nav refinement — see Section 5.)
-- CONFIRMED working on all 6 pages as of this update (after fixing
-  the two reverted files noted in Section 3).
+    .footer-brand .logo img { height: 32px; }  ← footer-specific
+- CONFIRMED working on all 6 pages.
 
 ================================================================
 5. NAV BAR REFINEMENT (STAGE 4 — COMPLETE)
 ================================================================
-Client's request, in full:
-- Reduce nav link font size slightly for a cleaner look.
-- Center the nav links within the bar.
-- Increase logo size — should be a stronger focal point.
-- Dark Mode only: give the nav bar a distinctive orange-integrated
-  look (background treatment behind/around the logo, coordinated
-  with the bar), while keeping nav links highly legible and the
-  overall feel premium, not overwhelming. Light mode untouched.
+Client's request: reduce nav link font size, center nav links,
+increase logo size, dark-mode-only orange-integrated nav treatment.
 
 ✅ DONE:
-  [✓] Nav links: font-size reduced from 0.95rem to 0.85rem, gap
-      reduced from 2rem to 1.75rem.
-  [✓] Nav links: TRUE centering achieved via
-        position: absolute; left: 50%; top: 50%;
-        transform: translate(-50%, -50%);
-      on .nav-links inside the existing @media (min-width: 768px)
-      block. NOTE: an earlier attempt used only
-      transform: translateX(-50%) (horizontal centering only) —
-      this caused the nav links to visually overlap into the hero
-      section below, because removing them from normal flow via
-      position:absolute also removed their vertical position
-      within the (now taller) navbar. The top:50% +
-      translate(-50%,-50%) combination fixes this by centering on
-      BOTH axes. This was one of several contributing factors to
-      the hero/nav overlap bug investigated at length today — see
-      Section 6 for the full resolution, since the .nav-links fix
-      alone was NOT sufficient; the real root cause was the
-      Section 3 hero-class bug, which masked whether THIS fix had
-      even worked.
+  [✓] Nav links: font-size 0.95rem → 0.85rem, gap 2rem → 1.75rem.
+  [✓] Nav links: TRUE centering via position: absolute; left: 50%;
+      top: 50%; transform: translate(-50%, -50%); inside the
+      @media (min-width: 768px) block. (An earlier
+      translateX-only attempt caused vertical overlap into the
+      hero section — fixed by centering both axes.)
   [✓] Logo size increased: .site-header .logo img set to 52px
-      (was 38px). Footer logo intentionally left at 32px — client's
-      request was specifically about the nav bar, not the footer.
-  [✓] Dark-mode-only nav treatment added:
-        [data-theme="dark"] .site-header {
-          background: linear-gradient(90deg, rgba(10,10,10,0.92) 0%,
-            rgba(58,36,16,0.55) 50%, rgba(10,10,10,0.92) 100%);
-          border-bottom: 1px solid rgba(255,176,0,0.18);
-        }
-        [data-theme="dark"] .site-header .logo {
-          background: var(--accent-gradient);
-          padding: 0.5rem 1.1rem;
-          border-radius: 10px;
-          box-shadow: 0 6px 18px rgba(255,176,0,0.3);
-        }
-      This gives a warm gradient wash across the dark-mode nav bar
-      (brightest behind the logo) plus a gold-to-bronze gradient
-      badge directly behind the logo image itself, with a soft
-      glow shadow. Light mode is completely unaffected since both
-      rules are scoped to [data-theme="dark"].
-  [✓] IMPORTANT BUG CAUGHT AND FIXED DURING THIS WORK: the original
-      [data-theme="light"] .site-header {...} rule (light-mode nav
-      background override, originally added back in the very first
-      light/dark mode foundation work) had gone MISSING from
-      style.css at some point before this session — two blank lines
-      sat where it used to be. This was caught and restored
-      alongside the new dark-mode rules. A separate small bug — a
-      stray extra closing brace `}` immediately after
-      .service-detail-container's rule — was also found and removed
-      in the same pass. WHOEVER CONTINUES THIS PROJECT: this is
-      further evidence that style.css has experienced at least one
-      unexplained partial revert/edit-loss at some point before this
-      session. Worth doing a full top-to-bottom read of style.css
-      at the next opportunity to check for any other silently
-      missing rules, rather than assuming the file is fully intact.
+      (footer logo intentionally left at 32px).
+  [✓] Dark-mode-only nav treatment added (gradient wash across
+      .site-header + gradient badge with glow shadow behind the
+      logo), scoped entirely to [data-theme="dark"] — light mode
+      untouched.
+  [✓] BUG CAUGHT AND FIXED: the original
+      [data-theme="light"] .site-header {...} rule had gone
+      missing from style.css before this session — restored. A
+      stray extra closing brace after .service-detail-container's
+      rule was also found and removed. Client has since done a
+      full read-through of style.css and found no further issues.
 
 ================================================================
-6. HERO SECTION BUG (DISCOVERED + FIXED DURING NAV WORK)
+6. HERO SECTION BUG (DISCOVERED + FIXED DURING STAGE 4 NAV WORK)
 ================================================================
-While trying to fix what looked like a simple "hero overlaps with
-nav bar" spacing issue on index.html, FOUR separate CSS-only fix
-attempts (padding increase, then margin-top + min-height calc
-approach, then two rounds of tightening that value) were applied
-and SAVED CORRECTLY to style.css, but had NO visible effect at all
-for several rounds. This was because the actual root cause was in
-index.html, not style.css:
-
-The homepage's real hero section (the one containing the pill tag,
-"We Turn Brands Into Stories Worth Watching" headline, subtitle,
-and buttons) had its class attribute changed at some point from
-class="hero" to class="about-preview" — meaning there were TWO
-consecutive <section class="about-preview"> blocks on the page
-(one holding hero content, one holding the real "Who We Are"
-content), and ZERO <section class="hero"> elements. Every .hero
-CSS rule in style.css (glow blobs, gradient text, clearance
-margin, etc.) was therefore valid CSS that simply had nothing to
-apply to.
+The homepage's real hero section had its class changed at some
+point from class="hero" to class="about-preview", creating TWO
+consecutive <section class="about-preview"> blocks and ZERO
+<section class="hero"> elements. Every .hero CSS rule (glow blobs,
+gradient text, clearance margin, etc.) was valid but had nothing
+to apply to — this caused FOUR separate CSS-only fix attempts to
+fail silently before the real cause was found.
 
 FIX APPLIED: changed the first section's class back to "hero", and
-moved the id="who-we-are" anchor (used by the scroll-indicator
-link) to the second, correct .about-preview section instead, since
-that's the section that should be scrolled to.
+moved id="who-we-are" to the second, correct .about-preview
+section (since that's the actual scroll target).
 
-FINAL, CORRECT, CURRENT .hero CSS (after the bug fix AND several
-rounds of clearance tightening per client feedback):
+FINAL, CORRECT, CURRENT .hero CSS:
 
 .hero {
   position: relative;
@@ -232,1744 +161,270 @@ rounds of clearance tightening per client feedback):
   background: var(--color-bg-soft);
 }
 
-Client confirmed this final spacing looks correct as of this
-update. The margin-top/calc() pairing is what creates clearance
-below the fixed header — these two values must always be changed
-together if adjusted again (e.g. if the nav bar's height changes
-in some future edit, both numbers need to match).
+Client confirmed this final spacing looks correct. margin-top and
+the calc() must always be changed together if the header's height
+ever changes again in a future edit.
 
-*** IMPORTANT FOR WHOEVER CONTINUES ***
-This bug was VERY hard to diagnose purely from screenshots and
-verbal descriptions ("still too much space," "still the same
-thing") — multiple CSS-only fixes were proposed and seemed
-reasonable in isolation, but none could have worked, because the
-target element didn't exist under that class. The breakthrough
-came only once the user pasted the FULL current index.html, not
-just a description or a partial snippet. LESSON: if a CSS fix is
-applied correctly and verified present in the file, but produces
-literally zero visible change after a hard refresh, strongly
-suspect the HTML markup/class names rather than continuing to
-adjust CSS values — ask for the full relevant HTML file early
-rather than late.
+*** LESSON FOR WHOEVER CONTINUES ***
+If a CSS fix is applied correctly and verified present in the
+file, but produces literally zero visible change after a hard
+refresh, strongly suspect the HTML markup/class names rather than
+continuing to adjust CSS values — ask for the full relevant HTML
+file early rather than late.
 
 ================================================================
-7. TECHNICAL SETUP (UNCHANGED SINCE STAGE 1)
+7. TECHNICAL SETUP
 ================================================================
 - Plain HTML, CSS, vanilla JavaScript. No frameworks, no build
-  tools, no Node.js/npm.
-- Editor: VS Code. Live preview: "Live Server" extension.
-- Project folder: 7skillz-website, on the user's own PC.
+  tools.
+- Editor: VS Code. Local preview: "Live Server" extension.
+- Project folder: 7skillz-website, located at
+  C:\Users\HomePC\Documents\7Skillz-website on the user's PC.
 - Theme preference persistence uses the browser's real
-  localStorage (this is fine — normal website via Live Server, NOT
-  a sandboxed artifact preview).
+  localStorage.
+- VERSION CONTROL (NEW — STAGE 5): Git is installed
+  (v2.54.0.windows.1) and configured with:
+    user.name  = "7Skillz Definitions"
+    user.email = "olayinkamansur53@gmail.com"
+  The project folder is a Git repository, connected to GitHub.
+- GITHUB (NEW — STAGE 5):
+    Account username: olayinkamansur53-sudo
+    Account email: olayinkamansur53@gmail.com
+    Repository (public): 7skillz-website
+    Repository URL: https://github.com/olayinkamansur53-sudo/7skillz-website
+    Default branch: main
+    Initial commit pushed successfully — 10 files (all 6 HTML
+    pages, style.css, script.js, images/logo.png,
+    PROJECT_STATE.txt).
+- HOSTING (NEW — STAGE 5): see Section 14 for full detail.
 
 ================================================================
 8. FILE STRUCTURE (CURRENT STATE)
 ================================================================
 7skillz-website/
+├── .git/               (NEW — Stage 5; Git's internal tracking
+│                            folder, created via `git init`. Not
+│                            user-edited directly.)
 ├── images/
 │   └── logo.png        ✅ transparent PNG, confirmed working
-│                            site-wide as of this update
-├── index.html          ✅ Stage 2 + 3 + 4 complete. Hero section
-│                            bug (Section 6) FIXED. Confirmed
-│                            working by client as of this update.
-├── about.html          ✅ Had reverted header/footer (Section 3)
-│                            — FIXED and confirmed working.
-├── services.html       ⚠️ Client verbally confirmed no issues
-│                            found, but NOT directly re-verified by
-│                            Claude in this session. Recommend a
-│                            direct check next time this file is
-│                            touched for any other reason.
-├── portfolio.html       ⚠️ Same caveat as services.html.
-├── case-studies.html   ✅ Had reverted header (Section 3) — FIXED
+│                            site-wide, tracked in Git.
+├── index.html          ✅ Stage 2+3+4 complete. Hero section bug
+│                            (Section 6) FIXED. Confirmed working.
+├── about.html          ✅ Reverted header/footer (Section 3) was
+│                            FIXED and confirmed working.
+├── services.html       ✅ Directly re-verified by client this
+│                            session — confirmed no issues.
+├── portfolio.html      ✅ Directly re-verified by client this
+│                            session — confirmed no issues.
+├── case-studies.html   ✅ Reverted header (Section 3) was FIXED
 │                            and confirmed working.
-├── contact.html         ⚠️ Same caveat as services.html.
-├── style.css           ✅ Current as of this update. Had at least
-│                            one silent partial revert discovered
-│                            and fixed (missing light-mode header
-│                            rule, stray closing brace) — see
-│                            Section 5. Recommend a full read-
-│                            through at next opportunity given this
-│                            history.
+├── contact.html        ✅ Directly re-verified by client this
+│                            session — confirmed no issues.
+├── style.css           ✅ Full top-to-bottom read-through done by
+│                            client this session — no further
+│                            issues found beyond the ones already
+│                            fixed in Section 5.
 ├── script.js           ✅ Unchanged since Stage 3, no issues
 │                            reported.
 ├── blog.html           ❌ NOT built — client declined, settled.
-└── (no PROJECT_STATE.txt entry needed for real images/portfolio
-    content — still outstanding, see Section 10)
+└── PROJECT_STATE.txt    ✅ This file — now also tracked in Git
+                             alongside the website's own files.
 
 ARCHITECTURE REMINDER (unchanged): No templating system. Header
 and footer are duplicated by hand in every HTML file. Any global
 nav/footer/theme-toggle/logo change must be manually applied to
-EVERY file individually — this is the root mechanism behind why
-individual files can drift out of sync with each other, as seen
-multiple times in Section 3.
+EVERY file individually — root mechanism behind why individual
+files can drift out of sync, as seen in Section 3's history.
 
 ================================================================
 9. DESIGN SYSTEM (CURRENT)
 ================================================================
-THEME VARIABLES: unchanged from previous PROJECT_STATE.txt version
-— see brand/accent colors, dark/light variable sets, and the
---color-white naming note. No new variables introduced in Stage 4.
+THEME VARIABLES: unchanged from previous version — brand/accent
+colors, dark/light variable sets, --color-white naming note.
 
-NAV BAR (NEW IN STAGE 4 — see Section 5 for full code):
+NAV BAR (Stage 4 — see Section 5 for full code):
   - Nav links: 0.85rem font-size, 1.75rem gap, centered on both
     axes via absolute positioning + translate(-50%,-50%).
   - Logo: 52px tall in nav (38px default, 32px in footer).
   - Dark mode only: gradient wash across nav bar + gradient badge
     behind logo with glow shadow. Light mode unchanged.
 
-HERO SECTION (FIXED IN STAGE 4 — see Section 6 for full code and
-bug history):
-  - margin-top: 70px / min-height: calc(100vh - 70px) — this pair
-    creates clearance below the fixed header. Must be changed
-    together if ever adjusted.
-  - All other .hero properties (glow blobs, gradient title,
-    fadeInUp animation, etc.) are unchanged from Stage 3.
+HERO SECTION (Stage 4 — see Section 6 for full code and bug
+history):
+  - margin-top: 70px / min-height: calc(100vh - 70px) — must be
+    changed together if ever adjusted.
+  - All other .hero properties unchanged from Stage 3.
 
-ANIMATION SYSTEM, ICON SYSTEM, FONTS: unchanged from previous
-PROJECT_STATE.txt version, no changes in this session.
+ANIMATION SYSTEM, ICON SYSTEM, FONTS: unchanged.
 
 ================================================================
-10. WHAT IS STILL OUTSTANDING
+10. SOCIAL LINKS (NEW — RESOLVED THIS SESSION)
 ================================================================
-  [ ] Direct re-verification of services.html, portfolio.html, and
-      contact.html — client says they're fine, but given the
-      pattern in Section 3, it would be worth a quick paste-and-
-      check next time any of these files come up for an unrelated
-      reason.
-  [ ] Full top-to-bottom read of style.css recommended at next
-      opportunity, given the silent partial revert discovered in
-      Section 5 (missing light-mode header rule + stray brace) —
-      there could be other small losses not yet discovered.
-  [ ] Swap in real company logo — DONE (this item is now resolved,
-      removing it from future outstanding lists).
+Instagram is currently the client's only real social media
+account. Live link:
+  https://www.instagram.com/7skillz_definitions/
+(cleaned of QR-code/share tracking parameters before use)
+
+Implemented in all 7 social-icon instances site-wide (footer
+.footer-socials on all 6 pages, plus the separate "Follow Us"
+section in contact.html), each as:
+  <a href="https://www.instagram.com/7skillz_definitions/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+
+All other social platforms (Facebook, Twitter/X, etc.) remain
+href="#" placeholders — client has no other active accounts yet.
+
+================================================================
+11. HOSTING & DEPLOYMENT (STAGE 5 — COMPLETE)
+================================================================
+The site is LIVE on the internet.
+
+  Live URL:        https://7skillzdefinitions.netlify.app
+  Hosting provider: Netlify (free tier, no credit card required)
+  Deploy method:   Continuous deployment from GitHub (NOT manual
+                    drag-and-drop) — chosen deliberately so future
+                    updates (especially once real photos/videos
+                    are added) don't require re-uploading the
+                    whole site by hand each time.
+  Netlify project name: 7skillzdefinitions
+  Connected GitHub repo: olayinkamansur53-sudo/7skillz-website
+  Branch deployed: main
+  Build command:   (none — static site, no build step)
+  Publish directory: (default/root — where index.html lives)
+  Functions directory: left as placeholder default, unused.
+  Environment variables: none needed (Formspree doesn't require
+    one; its endpoint is embedded directly in contact.html).
+
+Client confirmed the live site works correctly across multiple
+pages and in both light and dark mode as of this update.
+
+*** THE ONGOING UPDATE ROUTINE (CRITICAL — READ THIS) ***
+Because deployment is connected to GitHub, the site auto-publishes
+itself within ~30-60 seconds of any push. The routine for ANY
+future change is:
+  1. Edit and save the file(s) in VS Code as normal.
+  2. In the terminal, run, one at a time:
+       git add .
+       git commit -m "short description of the change"
+       git push
+  3. Netlify detects the push automatically and redeploys — no
+     Netlify dashboard interaction needed.
+
+*** ⚠️ IMPORTANT BEHAVIORAL INSTRUCTION FOR WHOEVER CONTINUES ***
+The client has EXPLICITLY asked to be walked through this
+add/commit/push routine in full, step-by-step, with exact
+copy-paste commands, EVERY SINGLE TIME a change is made — and NOT
+to have it assumed they remember how, even though it's been
+explained once already. Do not skip or abbreviate these steps
+"since they should know it by now." Only stop walking them through
+it step-by-step if/when the client explicitly says they're
+confident doing it on their own.
+
+CUSTOM DOMAIN: client does not currently have a custom domain
+(e.g. a .com). This requires purchasing one (~$10–15/year) from a
+registrar (Namecheap, GoDaddy, Porkbun, etc.) — explicitly
+deferred for budget reasons, NOT forgotten. Once purchased,
+connecting it to the existing Netlify project is free, via
+Netlify's "Domain management" panel (visible on the project
+dashboard). Revisit this with the client when they have budget
+available — do not assume they want to spend money without asking
+again first.
+
+================================================================
+12. WHAT IS STILL OUTSTANDING
+================================================================
   [ ] Real images/photos/video thumbnails — none added yet, all
-      visuals are still gradient placeholder boxes.
-  [ ] Real portfolio/case-study content, real stats numbers, real
-      social media URLs (still href="#" everywhere).
-  [ ] Hosting/publishing the site online — not yet discussed at
-      any stage of this project.
-  [ ] Accessibility/contrast audit of the light theme — colors were
-      chosen thoughtfully but not formally checked against WCAG
-      ratios; worth a pass before declaring the site fully done.
+      visuals are still gradient placeholder boxes. NOTE: now that
+      the GitHub+Netlify auto-deploy routine is set up, adding
+      these will be much less tedious than under the old
+      drag-and-drop method — worth mentioning to the client as
+      encouragement when this finally happens.
+  [ ] Real portfolio/case-study content, real stats numbers (all
+      other social media URLs besides Instagram still href="#").
+  [ ] Custom domain — deferred for budget reasons (see Section 11).
+      Revisit when client has funds; connecting it once purchased
+      is free and straightforward.
+  [ ] Accessibility/contrast audit of the light theme — colors
+      were chosen thoughtfully but not formally checked against
+      WCAG ratios; worth a pass before declaring the site fully
+      done.
   [ ] --accent-gradient-cool CSS variable still defined but barely
       used — available for future polish if desired.
 
 ================================================================
-11. HOW TO TALK TO THIS USER
+13. HOW TO TALK TO THIS USER
 ================================================================
-- Capable, fast-moving beginner who has now completed four full
+- Capable, fast-moving beginner who has now completed five full
   stages of work via explicit copy-paste instructions — comfortable
-  with full-file replacements AND smaller find/replace edits.
+  with full-file replacements, smaller find/replace edits, AND
+  terminal commands (git, npm-free environment).
 - Gives clear feedback when something isn't working, and will
-  push back accurately (e.g. "still not tight enough") rather than
-  guessing at causes themselves — but may not always think to paste
-  full file contents unprompted. IMPORTANT: per Section 3 and 6,
-  if a fix doesn't visibly work after 1-2 attempts, ask for the
-  FULL relevant file (not just a description or a single rule)
-  sooner rather than later — this session showed that doing so
-  resolves things much faster than iterating on CSS values alone.
+  push back accurately rather than guessing at causes themselves —
+  but may not always think to paste full file contents unprompted.
+  Per Section 3 and 6's history: if a fix doesn't visibly work
+  after 1-2 attempts, ask for the FULL relevant file sooner rather
+  than later.
+- ⚠️ EXPLICITLY REQUESTED (Stage 5): wants every git
+  add/commit/push routine spelled out step-by-step, every time,
+  with exact copy-paste commands — do not assume familiarity even
+  if it's been done before in this same project. See Section 11
+  for full detail. Only stop doing this if the client explicitly
+  says they're confident going it alone.
 - Appreciates being told clearly when something is a markup/HTML
-  issue vs. a CSS/styling issue, since the distinction has mattered
-  multiple times in this project.
+  issue vs. a CSS/styling issue vs. a terminal/Git issue, since the
+  distinction has mattered multiple times in this project.
 - Tone used throughout: encouraging, clear, concise plain-English
-  explanations alongside code blocks, confirmation checkpoints
-  before moving on.
+  explanations alongside code blocks/terminal commands,
+  confirmation checkpoints before moving on.
 
 ================================================================
-12. INSTRUCTIONS FOR ANY LLM CONTINUING THIS PROJECT
+14. INSTRUCTIONS FOR ANY LLM CONTINUING THIS PROJECT
 ================================================================
-1. Read this entire document first, especially Section 3 and
-   Section 6 — this project has a confirmed history of files
-   silently reverting to older versions, and of CSS-only fixes
-   failing because the real bug was in HTML markup. Do not assume
-   any file matches the documented state without verification if
-   something looks visually wrong.
-2. If a visual bug is reported (missing element, wrong spacing,
-   wrong color) and an initial CSS-based fix doesn't resolve it
-   within 1-2 attempts, ask the user to paste the FULL relevant
-   HTML file (not just the CSS, not just a description) before
-   continuing to guess at CSS adjustments.
+1. Read this entire document first, especially Section 3, Section
+   6, and Section 11 — this project has a confirmed history of
+   files silently reverting to older versions, of CSS-only fixes
+   failing because the real bug was in HTML markup, and now a
+   live deployment pipeline that must be respected (don't suggest
+   manual re-deploys or drag-and-drop; the GitHub+Netlify pipeline
+   is already set up and working).
+2. If a visual bug is reported and an initial CSS-based fix
+   doesn't resolve it within 1-2 attempts, ask for the FULL
+   relevant HTML file before continuing to guess at CSS.
 3. Maintain the theme variable system as defined in Section 9 —
    always use existing CSS variables, never hardcode new raw hex
    values without adding them as variables first.
-4. Any new section markup or global change (nav, footer, logo,
-   theme toggle) added to one page must be manually mirrored across
-   ALL 6 HTML files, per the no-templating architecture. Given the
-   revert history in this project, consider explicitly asking the
-   user to confirm each file individually after global changes,
-   rather than assuming a single confirmation covers all 6 pages.
-5. Outstanding items are listed in Section 10 — nothing there is
-   blocking, but worth raising with the user as natural next steps.
-6. Keep treating the user as a capable, fast-moving beginner: full
-   copy-paste code blocks (or precise find/replace blocks), brief
-   plain-English explanations of new concepts, confirmation
-   checkpoints before moving on.
-7. Update this PROJECT_STATE.txt again after the next major
+4. Any new section markup or global change must be manually
+   mirrored across ALL 6 HTML files, per the no-templating
+   architecture (Section 8).
+5. ⚠️ CRITICAL: every time the client makes ANY change to project
+   files going forward, walk them through the full
+   git add / git commit / git push routine step-by-step with exact
+   commands — per their explicit request in Section 11/13. Do not
+   abbreviate or assume they remember, unless they explicitly say
+   they're confident doing it alone.
+6. Outstanding items are listed in Section 12 — nothing there is
+   blocking, but worth raising with the client as natural next
+   steps, especially real content now that deployment is easy.
+7. Do not bring up spending money (e.g. a custom domain) unless
+   the client raises it first or you're following up on something
+   they previously deferred — they have stated budget constraints.
+8. Keep treating the client as a capable, fast-moving beginner:
+   full copy-paste code blocks/commands, brief plain-English
+   explanations of new concepts, confirmation checkpoints before
+   moving on.
+9. Update this PROJECT_STATE.txt again after the next major
    milestone or significant change.
 
 ================================================================
-13. FULL CURRENT FILE CONTENTS — style.css
+15. FULL CURRENT FILE CONTENTS — style.css
 ================================================================
-:root {
-  /* ---------- Brand & Accent Colors (constant across themes) ---------- */
-  --accent-gold: #ffb000;
-  --accent-bronze: #c67200;
-  --accent-teal: #14b8a6;
-  --accent-gradient: linear-gradient(135deg, #ffb000, #c67200);
-  --accent-gradient-cool: linear-gradient(135deg, #14b8a6, #0d6e63);
-
-  /* ---------- Dark Theme (default) ---------- */
-  --color-bg: #0a0a0a;
-  --color-bg-alt: #0d0d0d;
-  --color-bg-soft: #131113;
-  --color-bg-input: #161316;
-  --color-border: #1f1a1d;
-  --color-border-soft: #2a242a;
-  --color-border-strong: #3a323a;
-  --color-white: #ffffff;
-  --color-text-soft: #d8d2d6;
-  --color-text-mute: #b3acb1;
-  --color-text-dim: #948d93;
-  --color-text-faint: #847d84;
-  --color-text-faintest: #6b656b;
-  --color-text-ghost: #565156;
-}
-
-[data-theme="light"] {
-  --color-bg: #faf8f4;
-  --color-bg-alt: #f3efe8;
-  --color-bg-soft: #ffffff;
-  --color-bg-input: #ffffff;
-  --color-border: #e7e1d6;
-  --color-border-soft: #ddd5c6;
-  --color-border-strong: #c7bba8;
-  --color-white: #18140e;
-  --color-text-soft: #3a342c;
-  --color-text-mute: #585145;
-  --color-text-dim: #756c5e;
-  --color-text-faint: #8a8071;
-  --color-text-faintest: #a89d8c;
-  --color-text-ghost: #b8ad9c;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-@keyframes pageFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes floatBlob {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(40px, -30px) scale(1.1); }
-}
-
-body {
-  font-family: 'Inter', sans-serif;
-  background: var(--color-bg);
-  color: var(--color-white);
-  line-height: 1.6;
-  animation: pageFadeIn 0.6s ease forwards;
-  transition: background-color 0.4s ease, color 0.4s ease;
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-ul {
-  list-style: none;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-grid > *:nth-child(1) { transition-delay: 0s; }
-.reveal-grid > *:nth-child(2) { transition-delay: 0.1s; }
-.reveal-grid > *:nth-child(3) { transition-delay: 0.2s; }
-.reveal-grid > *:nth-child(4) { transition-delay: 0.3s; }
-.reveal-grid > *:nth-child(5) { transition-delay: 0.4s; }
-.reveal-grid > *:nth-child(6) { transition-delay: 0.5s; }
-
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 100;
-  background: rgba(10, 10, 10, 0.85);
-  backdrop-filter: blur(8px);
-  transition: background-color 0.4s ease;
-}
-
-[data-theme="light"] .site-header {
-  background: rgba(250, 248, 244, 0.85);
-}
-
-[data-theme="dark"] .site-header {
-  background: linear-gradient(90deg, rgba(10, 10, 10, 0.92) 0%, rgba(58, 36, 16, 0.55) 50%, rgba(10, 10, 10, 0.92) 100%);
-  border-bottom: 1px solid rgba(255, 176, 0, 0.18);
-}
-
-[data-theme="dark"] .site-header .logo {
-  background: var(--accent-gradient);
-  padding: 0.5rem 1.1rem;
-  border-radius: 10px;
-  box-shadow: 0 6px 18px rgba(255, 176, 0, 0.3);
-}
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.2rem 1.5rem;
-  max-width: 1400px;
-  margin: 0 auto;
-  position: relative;
-}
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  transition: opacity 0.3s ease;
-}
-
-.logo:hover {
-  opacity: 0.85;
-}
-
-.logo img {
-  height: 38px;
-  width: auto;
-  display: block;
-}
-
-.site-header .logo img {
-  height: 52px;
-}
-
-.footer-brand .logo img {
-  height: 32px;
-}
-
-.nav-links {
-  display: none;
-}
-
-.nav-cta {
-  display: none;
-}
-
-.navbar-right {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-left: auto;
-}
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--color-border-strong);
-  background: var(--color-bg-input);
-  color: var(--accent-gold);
-  cursor: pointer;
-  transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
-  flex-shrink: 0;
-}
-
-.theme-toggle:hover {
-  border-color: var(--accent-gold);
-  transform: translateY(-2px) rotate(15deg);
-}
-
-.theme-toggle svg {
-  width: 18px;
-  height: 18px;
-}
-
-.theme-toggle .icon-moon {
-  display: none;
-}
-
-[data-theme="light"] .theme-toggle .icon-sun {
-  display: none;
-}
-
-[data-theme="light"] .theme-toggle .icon-moon {
-  display: block;
-}
-
-@media (min-width: 768px) {
-  .nav-links {
-    display: flex;
-    gap: 1.75rem;
-    font-size: 0.85rem;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-  }
-
-  .nav-links li a {
-    position: relative;
-    padding-bottom: 4px;
-    transition: color 0.3s ease;
-  }
-
-  .nav-links li a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 0;
-    height: 2px;
-    background: var(--accent-gradient);
-    transition: width 0.3s ease;
-  }
-
-  .nav-links li a:hover {
-    color: var(--accent-gold);
-  }
-
-  .nav-links li a:hover::after {
-    width: 100%;
-  }
-
-  .nav-cta {
-    display: inline-block;
-    border: 1px solid var(--accent-gold);
-    color: var(--accent-gold);
-    padding: 0.5rem 1.2rem;
-    border-radius: 30px;
-    font-size: 0.85rem;
-    transition: 0.3s ease;
-  }
-
-  .nav-cta:hover {
-    background: var(--accent-gradient);
-    color: var(--color-bg);
-    border-color: transparent;
-    transform: translateY(-2px);
-  }
-}
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  margin-top: 70px;
-  min-height: calc(100vh - 70px);
-  display: flex;
-  align-items: center;
-  padding: 0 1.5rem 2rem;
-  background: var(--color-bg-soft);
-}
-
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.55;
-  z-index: 0;
-  animation: floatBlob 16s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.hero::before {
-  width: 480px;
-  height: 480px;
-  top: -120px;
-  left: -100px;
-  background: radial-gradient(circle, var(--accent-gold), transparent 70%);
-}
-
-.hero::after {
-  width: 420px;
-  height: 420px;
-  bottom: -140px;
-  right: -100px;
-  background: radial-gradient(circle, var(--accent-teal), transparent 70%);
-  animation-delay: -8s;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: center;
-  opacity: 0;
-  animation: fadeInUp 1s ease 0.2s both;
-}
-
-.hero-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 1.1rem;
-  border: 1px solid rgba(255, 176, 0, 0.35);
-  border-radius: 30px;
-  background: rgba(255, 176, 0, 0.08);
-  margin-bottom: 1.5rem;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 0.8rem;
-  color: var(--accent-gold);
-}
-
-.hero-tag-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-teal);
-  animation: pulseDot 1.8s ease-in-out infinite;
-  flex-shrink: 0;
-}
-
-@keyframes pulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(1.5); }
-}
-
-.hero-title {
-  font-family: 'Anton', sans-serif;
-  font-size: 2.5rem;
-  line-height: 1.15;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-
-.hero-title span {
-  background: linear-gradient(135deg, var(--accent-gold), var(--accent-bronze), var(--accent-gold));
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmerGradient 6s ease-in-out infinite;
-}
-
-@keyframes shimmerGradient {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.hero-subtitle {
-  font-size: 1rem;
-  color: var(--color-text-soft);
-  max-width: 550px;
-  margin: 0 auto 2rem;
-}
-
-.hero-buttons {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  align-items: center;
-  justify-content: center;
-}
-
-.btn {
-  padding: 0.9rem 2rem;
-  border-radius: 30px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  display: inline-block;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
-}
-
-.btn:hover {
-  transform: translateY(-3px) scale(1.03);
-}
-
-.btn-primary {
-  background: var(--accent-gradient);
-  color: #0a0a0a;
-  box-shadow: 0 8px 20px rgba(255, 176, 0, 0.2);
-}
-
-.btn-primary:hover {
-  box-shadow: 0 16px 36px rgba(255, 176, 0, 0.45), 0 0 30px rgba(255, 176, 0, 0.25);
-}
-
-.btn-secondary {
-  border: 1px solid var(--accent-gold);
-  color: var(--accent-gold);
-}
-
-.btn-secondary:hover {
-  background: var(--accent-gradient);
-  color: #0a0a0a;
-  border-color: transparent;
-  box-shadow: 0 16px 36px rgba(255, 176, 0, 0.4);
-}
-
-@media (min-width: 768px) {
-  .hero-title {
-    font-size: 4.5rem;
-  }
-
-  .hero-buttons {
-    flex-direction: row;
-  }
-}
-
-.scroll-indicator {
-  display: none;
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 26px;
-  height: 42px;
-  border: 2px solid var(--color-text-faint);
-  border-radius: 14px;
-  z-index: 1;
-}
-
-.scroll-indicator-line {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 4px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--accent-gold);
-  animation: scrollDot 1.8s ease-in-out infinite;
-}
-
-@keyframes scrollDot {
-  0% { top: 8px; opacity: 1; }
-  60% { opacity: 1; }
-  100% { top: 22px; opacity: 0; }
-}
-
-@media (min-width: 600px) {
-  .scroll-indicator {
-    display: block;
-  }
-}
-
-.about-preview {
-  position: relative;
-  overflow: hidden;
-  padding: 5rem 1.5rem;
-  background: var(--color-bg);
-}
-
-.about-preview::before {
-  content: "";
-  position: absolute;
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  top: -80px;
-  right: -80px;
-  background: radial-gradient(circle, var(--accent-teal), transparent 70%);
-  filter: blur(90px);
-  opacity: 0.18;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.about-container {
-  position: relative;
-  z-index: 1;
-  max-width: 800px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.section-tag {
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 0.8rem;
-  color: var(--accent-gold);
-  margin-bottom: 1rem;
-}
-
-.section-heading {
-  font-family: 'Anton', sans-serif;
-  font-size: 1.8rem;
-  text-transform: uppercase;
-  line-height: 1.3;
-  margin-bottom: 1.2rem;
-}
-
-.section-text {
-  color: var(--color-text-soft);
-  margin-bottom: 1.5rem;
-}
-
-.text-link {
-  color: var(--accent-gold);
-  border-bottom: 1px solid var(--accent-gold);
-  padding-bottom: 4px;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: opacity 0.3s ease, letter-spacing 0.3s ease;
-}
-
-.text-link:hover {
-  opacity: 0.8;
-  letter-spacing: 0.5px;
-}
-
-.stats-row {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-  margin-top: 3rem;
-}
-
-.stat h3 {
-  font-family: 'Anton', sans-serif;
-  font-size: 2.2rem;
-  color: var(--accent-gold);
-}
-
-.stat p {
-  color: var(--color-text-dim);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-@media (min-width: 768px) {
-  .section-heading {
-    font-size: 2.5rem;
-  }
-
-  .stats-row {
-    flex-direction: row;
-    justify-content: center;
-    gap: 4rem;
-  }
-}
-
-.services-overview {
-  position: relative;
-  overflow: hidden;
-  padding: 5rem 1.5rem;
-  background: var(--color-bg-alt);
-  border-top: 1px solid transparent;
-  border-image: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-bronze), transparent) 1;
-}
-
-.services-overview::before {
-  content: "";
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  bottom: -140px;
-  left: -120px;
-  background: radial-gradient(circle, var(--accent-gold), transparent 70%);
-  filter: blur(100px);
-  opacity: 0.15;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.services-container {
-  position: relative;
-  z-index: 1;
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.services-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin: 3rem 0;
-  text-align: left;
-}
-
-.service-card {
-  border: 1px solid var(--color-border-soft);
-  padding: 2rem;
-  border-radius: 8px;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease, background 0.35s ease;
-}
-
-.service-card:hover {
-  border-color: var(--accent-gold);
-  background: var(--color-bg-soft);
-  transform: translateY(-6px);
-  box-shadow: 0 16px 32px rgba(255, 176, 0, 0.18);
-}
-
-.service-card:nth-child(even):hover {
-  border-color: var(--accent-teal);
-  box-shadow: 0 16px 32px rgba(20, 184, 166, 0.2);
-}
-
-.service-number {
-  font-family: 'Anton', sans-serif;
-  color: var(--accent-gold);
-  font-size: 1.2rem;
-}
-
-.service-card:nth-child(even) .service-number {
-  color: var(--accent-teal);
-}
-
-.service-card h3 {
-  font-size: 1.2rem;
-  margin: 0.8rem 0 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.service-card p {
-  color: var(--color-text-mute);
-  font-size: 0.92rem;
-}
-
-@media (min-width: 768px) {
-  .services-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1100px) {
-  .services-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.portfolio-preview {
-  position: relative;
-  overflow: hidden;
-  padding: 5rem 1.5rem;
-  background: var(--color-bg);
-}
-
-.portfolio-preview::before {
-  content: "";
-  position: absolute;
-  width: 360px;
-  height: 360px;
-  border-radius: 50%;
-  top: -100px;
-  left: -100px;
-  background: radial-gradient(circle, var(--accent-teal), transparent 70%);
-  filter: blur(95px);
-  opacity: 0.16;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.portfolio-container {
-  position: relative;
-  z-index: 1;
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.portfolio-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin: 3rem 0 2.5rem;
-  text-align: left;
-}
-
-.portfolio-item {
-  display: block;
-}
-
-.portfolio-thumb {
-  aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #1a1a1a, #2b2b2b);
-  border-radius: 8px;
-  margin-bottom: 0.8rem;
-  transition: transform 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
-}
-
-.portfolio-item:hover .portfolio-thumb {
-  background: linear-gradient(135deg, rgba(255,176,0,0.18), rgba(198,114,0,0.25));
-  transform: scale(1.02);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
-}
-
-.portfolio-item:nth-child(even):hover .portfolio-thumb {
-  background: linear-gradient(135deg, rgba(20,184,166,0.18), rgba(13,110,99,0.25));
-}
-
-.portfolio-category {
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  letter-spacing: 1px;
-  color: var(--accent-gold);
-  margin-bottom: 0.3rem;
-}
-
-.portfolio-item h3 {
-  font-size: 1.05rem;
-}
-
-@media (min-width: 768px) {
-  .portfolio-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.audience-section {
-  position: relative;
-  overflow: hidden;
-  padding: 5rem 1.5rem;
-  background: var(--color-bg-alt);
-  border-top: 1px solid transparent;
-  border-image: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-bronze), transparent) 1;
-}
-
-.audience-section::before {
-  content: "";
-  position: absolute;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  bottom: -120px;
-  right: -100px;
-  background: radial-gradient(circle, var(--accent-gold), transparent 70%);
-  filter: blur(100px);
-  opacity: 0.15;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.audience-container {
-  position: relative;
-  z-index: 1;
-  max-width: 1100px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.audience-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.2rem;
-  margin-top: 3rem;
-  text-align: left;
-}
-
-.audience-card {
-  padding: 1.8rem;
-  background: var(--color-bg-input);
-  border-radius: 8px;
-  border-left: 3px solid var(--accent-gold);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.audience-card:nth-child(even) {
-  border-left-color: var(--accent-teal);
-}
-
-.audience-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 14px 28px rgba(255, 176, 0, 0.2);
-}
-
-.audience-card:nth-child(even):hover {
-  box-shadow: 0 14px 28px rgba(20, 184, 166, 0.22);
-}
-
-.audience-card h3 {
-  font-size: 1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 0.6rem;
-}
-
-.audience-card p {
-  color: var(--color-text-mute);
-  font-size: 0.9rem;
-}
-
-@media (min-width: 768px) {
-  .audience-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .audience-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.cta-banner {
-  position: relative;
-  overflow: hidden;
-  padding: 6rem 1.5rem;
-  background: linear-gradient(135deg, #0a0a0a 0%, #3a2410 45%, var(--accent-bronze) 75%, var(--accent-gold) 100%);
-  color: #ffffff;
-  text-align: center;
-}
-
-.cta-banner::after {
-  content: "";
-  position: absolute;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  top: -100px;
-  right: -80px;
-  background: radial-gradient(circle, var(--accent-teal), transparent 70%);
-  opacity: 0.2;
-  filter: blur(90px);
-  pointer-events: none;
-}
-
-.cta-container,
-.cta-banner .cta-container {
-  position: relative;
-  z-index: 1;
-}
-
-.cta-heading {
-  font-family: 'Anton', sans-serif;
-  font-size: 2rem;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-  color: #ffffff;
-}
-
-.cta-text {
-  color: rgba(255, 255, 255, 0.8);
-  margin-bottom: 2rem;
-}
-
-.cta-banner .btn-primary {
-  background: #0a0a0a;
-  color: #ffffff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-}
-
-.cta-banner .btn-primary:hover {
-  background: #000000;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
-}
-
-@media (min-width: 768px) {
-  .cta-heading {
-    font-size: 3rem;
-  }
-}
-
-.site-footer {
-  background: var(--color-bg);
-  padding: 4rem 1.5rem 2rem;
-  border-top: 1px solid var(--color-border);
-}
-
-.footer-container {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
-}
-
-.footer-tagline {
-  color: var(--color-text-dim);
-  font-size: 0.9rem;
-  margin-top: 1rem;
-  max-width: 320px;
-}
-
-.footer-links h4,
-.footer-contact h4 {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-bottom: 1rem;
-  color: var(--accent-gold);
-}
-
-.footer-links ul {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.footer-links a,
-.footer-contact a {
-  color: var(--color-text-mute);
-  font-size: 0.9rem;
-  transition: color 0.3s ease;
-}
-
-.footer-links a:hover,
-.footer-contact a:hover {
-  color: var(--accent-gold);
-}
-
-.footer-contact p {
-  margin-bottom: 0.6rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.footer-contact svg,
-.contact-detail svg {
-  width: 16px;
-  height: 16px;
-  color: var(--accent-gold);
-  flex-shrink: 0;
-}
-
-.footer-socials {
-  display: flex;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.footer-socials a {
-  color: var(--color-text-mute);
-  transition: color 0.3s ease, transform 0.3s ease;
-  display: inline-flex;
-}
-
-.footer-socials a svg {
-  width: 20px;
-  height: 20px;
-}
-
-.footer-socials a:hover {
-  color: var(--accent-gold);
-  transform: translateY(-3px);
-}
-
-.footer-copyright {
-  text-align: center;
-  color: var(--color-text-faintest);
-  font-size: 0.8rem;
-  margin-top: 3rem;
-}
-
-@media (min-width: 768px) {
-  .footer-container {
-    grid-template-columns: 2fr 1fr 1fr;
-  }
-}
-
-.menu-toggle {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0.5rem;
-}
-
-.menu-toggle span {
-  width: 24px;
-  height: 2px;
-  background: var(--color-white);
-  display: block;
-  transition: background 0.3s ease;
-}
-
-.menu-toggle:hover span {
-  background: var(--accent-gold);
-}
-
-.nav-links.active {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  background: var(--color-bg);
-  padding: 1.5rem;
-  gap: 1.2rem;
-  border-top: 1px solid var(--color-border);
-}
-
-@media (min-width: 768px) {
-  .menu-toggle {
-    display: none;
-  }
-}
-
-.page-hero {
-  position: relative;
-  overflow: hidden;
-  padding: 8rem 1.5rem 4rem;
-  text-align: center;
-  background: var(--color-bg-soft);
-}
-
-.page-hero::before {
-  content: "";
-  position: absolute;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  top: -120px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, var(--accent-gold), transparent 70%);
-  filter: blur(100px);
-  opacity: 0.4;
-  z-index: 0;
-  animation: floatBlob 18s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.page-hero-content {
-  position: relative;
-  z-index: 1;
-  max-width: 700px;
-  margin: 0 auto;
-  opacity: 0;
-  animation: fadeInUp 1s ease 0.2s both;
-}
-
-.page-hero-title {
-  font-family: 'Anton', sans-serif;
-  font-size: 2.2rem;
-  text-transform: uppercase;
-  margin: 1rem 0;
-  line-height: 1.2;
-}
-
-@media (min-width: 768px) {
-  .page-hero-title {
-    font-size: 3.5rem;
-  }
-}
-
-.story-section {
-  position: relative;
-  overflow: hidden;
-  padding: 5rem 1.5rem;
-  background: var(--color-bg);
-}
-
-.story-section::before {
-  content: "";
-  position: absolute;
-  width: 360px;
-  height: 360px;
-  border-radius: 50%;
-  top: -100px;
-  right: -100px;
-  background: radial-gradient(circle, var(--accent-teal), transparent 70%);
-  filter: blur(95px);
-  opacity: 0.16;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.story-container {
-  position: relative;
-  z-index: 1;
-  max-width: 750px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.story-container .section-text {
-  margin-bottom: 1.2rem;
-}
-
-.values-section {
-  position: relative;
-  overflow: hidden;
-  padding: 5rem 1.5rem;
-  background: var(--color-bg-alt);
-  border-top: 1px solid transparent;
-  border-image: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-bronze), transparent) 1;
-}
-
-.values-section::before {
-  content: "";
-  position: absolute;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  bottom: -120px;
-  left: -100px;
-  background: radial-gradient(circle, var(--accent-gold), transparent 70%);
-  filter: blur(100px);
-  opacity: 0.15;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.values-container {
-  position: relative;
-  z-index: 1;
-  max-width: 1000px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.values-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-top: 3rem;
-  text-align: left;
-}
-
-.value-card {
-  padding: 1.8rem;
-  border: 1px solid var(--color-border-soft);
-  border-radius: 8px;
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-}
-
-.value-card:hover {
-  border-color: var(--accent-gold);
-  transform: translateY(-5px);
-  box-shadow: 0 14px 28px rgba(255, 176, 0, 0.18);
-}
-
-.value-card:nth-child(even):hover {
-  border-color: var(--accent-teal);
-  box-shadow: 0 14px 28px rgba(20, 184, 166, 0.2);
-}
-
-.value-card h3 {
-  font-size: 1.05rem;
-  text-transform: uppercase;
-  margin-bottom: 0.6rem;
-}
-
-.value-card p {
-  color: var(--color-text-mute);
-  font-size: 0.9rem;
-}
-
-@media (min-width: 768px) {
-  .values-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.service-detail {
-  position: relative;
-  overflow: hidden;
-  padding: 4rem 1.5rem;
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.service-detail.alt-bg {
-  background: var(--color-bg-alt);
-  border-top: 1px solid transparent;
-  border-image: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-bronze), transparent) 1;
-}
-
-.service-detail::before {
-  content: "";
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  top: -90px;
-  left: -90px;
-  background: radial-gradient(circle, var(--accent-teal), transparent 70%);
-  filter: blur(90px);
-  opacity: 0.14;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.service-detail.alt-bg::before {
-  top: auto;
-  left: auto;
-  bottom: -90px;
-  right: -90px;
-  background: radial-gradient(circle, var(--accent-gold), transparent 70%);
-}
-
-.service-detail-container {
-  position: relative;
-  z-index: 1;
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.service-detail-number {
-  font-family: 'Anton', sans-serif;
-  color: var(--accent-gold);
-  font-size: 1.3rem;
-}
-
-.service-detail-title {
-  font-family: 'Anton', sans-serif;
-  font-size: 1.8rem;
-  text-transform: uppercase;
-  margin: 0.6rem 0 1rem;
-}
-
-.service-detail-text {
-  color: var(--color-text-soft);
-  margin-bottom: 1.5rem;
-  max-width: 600px;
-}
-
-.service-detail-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.6rem;
-}
-
-.service-detail-list li {
-  color: var(--color-text-mute);
-  font-size: 0.92rem;
-  padding-left: 1.2rem;
-  position: relative;
-}
-
-.service-detail-list li::before {
-  content: "—";
-  position: absolute;
-  left: 0;
-  color: var(--accent-gold);
-}
-
-@media (min-width: 768px) {
-  .service-detail-title {
-    font-size: 2.4rem;
-  }
-
-  .service-detail-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.portfolio-page {
-  position: relative;
-  overflow: hidden;
-  padding: 4rem 1.5rem 5rem;
-  background: var(--color-bg);
-}
-
-.portfolio-page::before {
-  content: "";
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  bottom: -130px;
-  left: -110px;
-  background: radial-gradient(circle, var(--accent-teal), transparent 70%);
-  filter: blur(100px);
-  opacity: 0.15;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.portfolio-page-container {
-  position: relative;
-  z-index: 1;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-  justify-content: center;
-  margin: 2.5rem 0 1rem;
-}
-
-.filter-btn {
-  background: none;
-  border: 1px solid var(--color-border-strong);
-  color: var(--color-text-mute);
-  padding: 0.5rem 1.1rem;
-  border-radius: 30px;
-  font-size: 0.82rem;
-  cursor: pointer;
-  transition: 0.3s ease;
-}
-
-.filter-btn:hover {
-  border-color: var(--accent-gold);
-  color: var(--accent-gold);
-  transform: translateY(-2px);
-}
-
-.filter-btn.active {
-  background: var(--accent-gradient);
-  color: #0a0a0a;
-  border-color: transparent;
-}
-
-.portfolio-full-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin: 2.5rem 0 3rem;
-  text-align: left;
-}
-
-@media (min-width: 600px) {
-  .portfolio-full-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .portfolio-full-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.case-study {
-  position: relative;
-  overflow: hidden;
-  padding: 4rem 1.5rem;
-  border-bottom: 1px solid var(--color-border);
-  background: var(--color-bg);
-}
-
-.case-study.alt-bg {
-  background: var(--color-bg-alt);
-  border-top: 1px solid transparent;
-  border-image: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-bronze), transparent) 1;
-}
-
-.case-study::before {
-  content: "";
-  position: absolute;
-  width: 340px;
-  height: 340px;
-  border-radius: 50%;
-  top: -90px;
-  right: -90px;
-  background: radial-gradient(circle, var(--accent-teal), transparent 70%);
-  filter: blur(95px);
-  opacity: 0.14;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.case-study.alt-bg::before {
-  top: auto;
-  right: auto;
-  bottom: -90px;
-  left: -90px;
-  background: radial-gradient(circle, var(--accent-gold), transparent 70%);
-}
-
-.case-study-container {
-  position: relative;
-  z-index: 1;
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.case-study-thumb {
-  aspect-ratio: 16 / 10;
-  background: linear-gradient(135deg, #1a1a1a, #2b2b2b);
-  border-radius: 8px;
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.case-study-thumb:hover {
-  transform: scale(1.015);
-  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
-}
-
-.case-study-block {
-  margin-bottom: 1.2rem;
-}
-
-.case-study-block h4 {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--accent-gold);
-  margin-bottom: 0.4rem;
-}
-
-.case-study-block p {
-  color: var(--color-text-soft);
-  font-size: 0.92rem;
-}
-
-@media (min-width: 900px) {
-  .case-study-container {
-    flex-direction: row;
-    align-items: center;
-    gap: 3rem;
-  }
-
-  .case-study-thumb {
-    flex: 1;
-  }
-
-  .case-study-content {
-    flex: 1;
-  }
-
-  .case-study.reverse .case-study-container {
-    flex-direction: row-reverse;
-  }
-}
-
-.contact-section {
-  position: relative;
-  overflow: hidden;
-  padding: 5rem 1.5rem;
-  background: var(--color-bg);
-}
-
-.contact-section::before {
-  content: "";
-  position: absolute;
-  width: 360px;
-  height: 360px;
-  border-radius: 50%;
-  bottom: -110px;
-  right: -100px;
-  background: radial-gradient(circle, var(--accent-teal), transparent 70%);
-  filter: blur(95px);
-  opacity: 0.15;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.contact-container {
-  position: relative;
-  z-index: 1;
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-}
-
-.form-group {
-  margin-bottom: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.form-group label {
-  font-size: 0.85rem;
-  color: var(--color-text-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-  background: var(--color-bg-input);
-  border: 1px solid var(--color-border-soft);
-  border-radius: 6px;
-  padding: 0.8rem 1rem;
-  color: var(--color-white);
-  font-family: 'Inter', sans-serif;
-  font-size: 0.95rem;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: var(--accent-gold);
-  box-shadow: 0 0 0 3px rgba(255, 176, 0, 0.15);
-}
-
-.contact-form button {
-  margin-top: 0.5rem;
-}
-
-.contact-detail {
-  margin-bottom: 1.5rem;
-}
-
-.contact-detail h4 {
-  font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--accent-gold);
-  margin-bottom: 0.4rem;
-}
-
-.contact-detail p {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.contact-detail p,
-.contact-detail a {
-  color: var(--color-text-soft);
-  transition: color 0.3s ease;
-}
-
-.contact-detail a:hover {
-  color: var(--accent-gold);
-}
-
-@media (min-width: 900px) {
-  .contact-container {
-    flex-direction: row;
-  }
-
-  .contact-form-wrap {
-    flex: 1.3;
-  }
-
-  .contact-info-wrap {
-    flex: 1;
-    padding-top: 0.5rem;
-  }
-}
+(UNCHANGED from previous PROJECT_STATE.txt version — no CSS edits
+were made during the Stage 5 hosting/deployment session. See
+Section 9 for a summary of the current design system; the full
+style.css content from the last update remains accurate and is
+intentionally not re-pasted here to keep this update focused on
+what actually changed today. If you need the full CSS text again,
+ask the client to paste their current style.css directly — per
+the lesson in Section 3/6, always verify rather than assume.)
 
 ================================================================
 END OF DOCUMENT
